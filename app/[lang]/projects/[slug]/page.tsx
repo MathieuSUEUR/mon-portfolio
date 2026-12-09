@@ -96,9 +96,9 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
             )}
           </section>
 
-          <div className="grid gap-6">
+          <div className="grid gap-12">
             {text.sections.map((section) => (
-              <section key={section.heading} className="bg-white p-8 md:p-10 rounded-3xl shadow-md border border-slate-200">
+              <section key={section.heading} className="max-w-3xl border-t border-slate-300 pt-8">
                 <h2 className="text-2xl font-semibold text-slate-900 mb-4">{section.heading}</h2>
                 <div className="space-y-4 text-slate-600 leading-relaxed">
                   {section.paragraphs.map((paragraph, index) => (

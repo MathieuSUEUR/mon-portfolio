@@ -3,20 +3,21 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import RichText from "@/components/RichText";
+import TriathlonLines from "@/components/TriathlonLines";
 import { getDictionary } from "@/dictionaries";
 import { hasLocale } from "@/i18n-config";
 import { projects } from "@/lib/projects";
 
 const LINKEDIN_URL = "https://www.linkedin.com/in/mathieu-sueur-681616346/";
 
-// Text and buttons use solid colors; gradients are kept only in the decorative backgrounds.
+// Text and buttons use solid colors; only clickable elements react on hover.
 const competencies = [
-  { id: "C1", badge: "bg-brand-700", corner: "bg-brand-500", icon: "💻" },
-  { id: "C2", badge: "bg-canard-700", corner: "bg-canard-500", icon: "⚡" },
-  { id: "C3", badge: "bg-accent-700", corner: "bg-accent-500", icon: "⚙️" },
-  { id: "C4", badge: "bg-brand-700", corner: "bg-brand-500", icon: "📊" },
-  { id: "C5", badge: "bg-canard-700", corner: "bg-canard-500", icon: "📈" },
-  { id: "C6", badge: "bg-accent-700", corner: "bg-accent-500", icon: "🤝" },
+  { id: "C1", badge: "bg-brand-700", line: "border-brand-700" },
+  { id: "C2", badge: "bg-canard-700", line: "border-canard-700" },
+  { id: "C3", badge: "bg-accent-700", line: "border-accent-700" },
+  { id: "C4", badge: "bg-brand-700", line: "border-brand-700" },
+  { id: "C5", badge: "bg-canard-700", line: "border-canard-700" },
+  { id: "C6", badge: "bg-accent-700", line: "border-accent-700" },
 ] as const;
 
 // Same categories as the "Compétences" block of the CV.
@@ -24,25 +25,25 @@ const techStack = [
   {
     folder: "web/",
     folderClass: "text-accent-400",
-    badgeClass: "bg-accent-500/15 border-accent-500/40 text-accent-300 hover:bg-accent-500/25 hover:border-accent-400",
+    badgeClass: "bg-accent-500/15 border-accent-500/40 text-accent-300",
     items: ["PHP", "Symfony", "HTML", "CSS", "Next.js"],
   },
   {
     folder: "languages/",
     folderClass: "text-canard-400",
-    badgeClass: "bg-canard-500/15 border-canard-500/40 text-canard-300 hover:bg-canard-500/25 hover:border-canard-400",
+    badgeClass: "bg-canard-500/15 border-canard-500/40 text-canard-300",
     items: ["Java", "C", "C#", "C++", "JavaScript"],
   },
   {
     folder: "data/",
     folderClass: "text-brand-300",
-    badgeClass: "bg-brand-500/20 border-brand-400/50 text-brand-200 hover:bg-brand-500/30 hover:border-brand-300",
+    badgeClass: "bg-brand-500/20 border-brand-400/50 text-brand-200",
     items: ["SQL", "PL/SQL", "MySQL", "Oracle", "NoSQL"],
   },
   {
     folder: "tools/",
     folderClass: "text-slate-300",
-    badgeClass: "bg-slate-500/15 border-slate-500/40 text-slate-200 hover:bg-slate-500/25 hover:border-slate-400",
+    badgeClass: "bg-slate-500/15 border-slate-500/40 text-slate-200",
     items: ["Linux", "Git", "PhpStorm", "IntelliJ IDEA", "VS Code"],
   },
 ];
@@ -62,22 +63,16 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         {/* Section Accueil */}
         <section id="accueil" className="relative w-full min-h-[calc(100vh-4rem)] flex flex-col items-center justify-center px-4 md:px-12 py-24 text-center bg-brand-950 overflow-hidden">
 
-          {/* Fond : halos bleu nuit / canard / orange + quadrillage */}
-          <div className="absolute inset-0 bg-brand-950 overflow-hidden pointer-events-none">
-            {/* Glowing Orbs */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-canard-600/25 blur-[120px] rounded-full opacity-70 mix-blend-screen animate-pulse"></div>
-            <div className="absolute right-[-10%] top-[-10%] w-[500px] h-[500px] bg-brand-500/30 blur-[100px] rounded-full opacity-60 mix-blend-screen"></div>
-            <div className="absolute left-[-10%] bottom-[-10%] w-[500px] h-[500px] bg-accent-500/20 blur-[100px] rounded-full opacity-60 mix-blend-screen"></div>
-
-            {/* Perspective Grid */}
-            <div className="absolute inset-0 bg-[linear-gradient(to_right,#4f4f4f30_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f30_1px,transparent_1px)] bg-[size:3rem_3rem] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_60%,transparent_100%)] opacity-80"></div>
-          </div>
+          {/* Fond : parcours de triathlon en lignes (natation, vélo, course) */}
+          <TriathlonLines
+            className="absolute bottom-0 left-0 w-full h-28 sm:h-36 lg:h-48 text-canard-400/20 pointer-events-none"
+            gateClassName="text-accent-500/50"
+          />
 
           <div className="relative z-10 flex flex-col items-center w-full">
             {/* Portrait */}
-            <div className="mb-8 relative group cursor-pointer">
-              <div className="absolute -inset-0.5 bg-gradient-to-r from-canard-500 to-accent-500 rounded-full blur opacity-50 group-hover:opacity-100 transition duration-500"></div>
-              <div className="relative h-40 w-40 sm:h-48 sm:w-48 rounded-full border-4 border-brand-900 bg-brand-800 flex items-center justify-center shadow-xl overflow-hidden transition-transform duration-300 group-hover:scale-[1.02]">
+            <div className="mb-8">
+              <div className="relative h-40 w-40 sm:h-48 sm:w-48 rounded-full border-4 border-brand-900 outline outline-1 outline-offset-4 outline-canard-500/40 bg-brand-800 flex items-center justify-center shadow-xl overflow-hidden">
                 <Image
                   src="/images/photopourcv.jpg"
                   alt={hero.portraitAlt}
@@ -97,9 +92,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <p className="mt-4 max-w-2xl text-lg text-slate-300 leading-relaxed mb-6">
               {hero.intro}
             </p>
-            <div className="mt-8 px-8 py-6 bg-brand-900/80 rounded-2xl border-2 border-brand-800 shadow-lg inline-block backdrop-blur-sm">
-              <span className="text-slate-300 italic font-medium">{hero.quote}</span>
-            </div>
+            <blockquote className="mt-6 max-w-xl text-slate-300 italic font-medium">
+              <span aria-hidden="true" className="block w-10 h-0.5 bg-accent-500 mx-auto mb-4"></span>
+              {hero.quote}
+            </blockquote>
 
             {/* Social Links */}
             <div className="mt-8 flex items-center gap-4">
@@ -116,12 +112,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <div className="max-w-5xl w-full">
             <h2 className="text-4xl md:text-5xl font-bold text-brand-800 mb-12 text-center">{about.title}</h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12">
               {/* Colonne Présentation & Valeurs */}
-              <div className="bg-slate-50 p-8 rounded-3xl shadow-md border border-slate-200 transition hover:shadow-xl hover:border-brand-200">
-                <div className="w-12 h-12 bg-brand-100 rounded-xl flex items-center justify-center mb-6 text-brand-700">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
-                </div>
+              <div className="border-t-2 border-brand-700 pt-6">
                 <h3 className="text-2xl font-semibold mb-4 text-slate-900">{about.whoTitle}</h3>
                 {about.whoParagraphs.map((paragraph, index) => (
                   <p key={index} className="text-slate-600 leading-relaxed mb-4 last:mb-0">
@@ -131,35 +124,22 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               </div>
 
               {/* Colonne Qualités & Défauts */}
-              <div className="bg-slate-50 p-8 rounded-3xl shadow-md border border-slate-200 transition hover:shadow-xl hover:border-canard-200">
-                <div className="w-12 h-12 bg-canard-100 rounded-xl flex items-center justify-center mb-6 text-canard-700">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3" /></svg>
-                </div>
-                <h3 className="text-2xl font-semibold mb-6 text-slate-900">{about.personalityTitle}</h3>
-                <div className="space-y-6">
-                  <div className="flex gap-4">
-                    <div className="mt-1 flex-shrink-0 w-6 h-6 rounded-full bg-canard-100 flex items-center justify-center text-canard-700">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
-                    </div>
-                    <div>
-                      <span className="font-semibold text-slate-900 block mb-1">{about.strengthsTitle}</span>
-                      <p className="text-slate-600 text-sm leading-relaxed">{about.strengths}</p>
-                    </div>
+              <div className="border-t-2 border-canard-700 pt-6">
+                <h3 className="text-2xl font-semibold mb-4 text-slate-900">{about.personalityTitle}</h3>
+                <dl className="space-y-5">
+                  <div>
+                    <dt className="font-semibold text-canard-700 mb-1">{about.strengthsTitle}</dt>
+                    <dd className="text-slate-600 leading-relaxed">{about.strengths}</dd>
                   </div>
-                  <div className="flex gap-4">
-                    <div className="mt-1 flex-shrink-0 w-6 h-6 rounded-full bg-accent-100 flex items-center justify-center text-accent-700">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>
-                    </div>
-                    <div>
-                      <span className="font-semibold text-slate-900 block mb-1">{about.weaknessTitle}</span>
-                      <p className="text-slate-600 text-sm leading-relaxed">{about.weakness}</p>
-                    </div>
+                  <div>
+                    <dt className="font-semibold text-accent-700 mb-1">{about.weaknessTitle}</dt>
+                    <dd className="text-slate-600 leading-relaxed">{about.weakness}</dd>
                   </div>
-                </div>
+                </dl>
               </div>
 
               {/* Ligne Passion */}
-              <div className="md:col-span-2 relative overflow-hidden bg-gradient-to-r from-brand-800 hover:from-brand-900 to-canard-700 hover:to-canard-800 p-8 md:p-10 rounded-3xl shadow-lg border border-transparent text-white transition-all duration-300">
+              <div className="md:col-span-2 relative overflow-hidden bg-gradient-to-r from-brand-800 to-canard-700 p-8 md:p-10 rounded-3xl shadow-lg text-white">
                 {/* Basketball Neon (Top Right) */}
                 <div className="absolute top-0 right-0 transform translate-x-1/4 -translate-y-1/4 pointer-events-none">
                   <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.5" strokeLinecap="round" strokeLinejoin="round" className="text-accent-400 drop-shadow-[0_0_15px_rgba(251,146,60,0.8)] opacity-60">
@@ -201,25 +181,20 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             </div>
 
             {/* Timeline - Parcours */}
-            <div id="parcours" className="mt-16 scroll-mt-24 bg-slate-50 p-8 md:p-12 rounded-3xl shadow-md border border-slate-200 transition hover:shadow-xl hover:border-brand-200">
-              <div className="flex items-center gap-4 mb-10 justify-center">
-                <div className="w-10 h-10 bg-brand-100 rounded-lg flex items-center justify-center text-brand-700">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" /></svg>
-                </div>
-                <h3 className="text-3xl font-bold text-slate-900">{education.title}</h3>
-              </div>
+            <div id="parcours" className="mt-24 scroll-mt-24">
+              <h3 className="text-3xl font-bold text-slate-900 mb-10 text-center">{education.title}</h3>
 
-              <div className="relative border-l-2 border-brand-200 flex flex-col justify-center ml-0 md:ml-12 lg:ml-24 space-y-12">
+              <div className="relative border-l-2 border-brand-200 flex flex-col justify-center ml-2 md:ml-12 lg:ml-24 space-y-12">
                 {education.items.map((item, index) => {
                   const isCurrent = index === 0;
                   return (
-                    <div key={item.date} className="relative group">
+                    <div key={item.date} className="relative">
                       {isCurrent ? (
-                        <div className="absolute -left-[11px] w-5 h-5 bg-brand-700 rounded-full flex items-center justify-center ring-4 ring-slate-50 shadow-md group-hover:scale-110 transition-transform">
+                        <div className="absolute -left-[11px] w-5 h-5 bg-brand-700 rounded-full flex items-center justify-center ring-4 ring-white">
                           <div className="w-1.5 h-1.5 bg-white rounded-full"></div>
                         </div>
                       ) : (
-                        <div className="absolute -left-[11px] w-5 h-5 bg-slate-300 rounded-full ring-4 ring-slate-50 group-hover:bg-brand-400 transition-colors"></div>
+                        <div className="absolute -left-[11px] w-5 h-5 bg-slate-300 rounded-full ring-4 ring-white"></div>
                       )}
                       <div className="pl-10">
                         <span
@@ -241,44 +216,33 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             </div>
 
             {/* Conteneur Expériences */}
-            <div id="experience" className="mt-20 scroll-mt-24 flex flex-col gap-10">
+            <div id="experience" className="mt-24 scroll-mt-24 flex flex-col gap-10">
 
               {/* Titre de section */}
-              <div className="flex items-center gap-4 mb-2 justify-center">
-                <div className="w-10 h-10 bg-brand-100 rounded-lg flex items-center justify-center text-brand-700">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" /><polyline points="3.27 6.96 12 12.01 20.73 6.96" /><line x1="12" y1="22.08" x2="12" y2="12" /></svg>
-                </div>
-                <h3 className="text-3xl font-bold text-slate-900">{experience.title}</h3>
-              </div>
+              <h3 className="text-3xl font-bold text-slate-900 text-center">{experience.title}</h3>
 
               {/* Expérience - Stage */}
-              <div className="bg-slate-50 overflow-hidden rounded-3xl shadow-md border border-slate-200 transition hover:shadow-xl hover:border-brand-200 flex flex-col">
+              <article className="flex flex-col">
 
                 {/* Image en haut */}
-                <div className="w-full h-56 relative overflow-hidden group">
+                <div className="w-full h-56 relative overflow-hidden rounded-xl border border-slate-200">
                   <Image
                     src="/images/i.png"
                     alt={experience.imageAlt}
                     fill
-                    className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    className="object-cover object-top"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 to-transparent pointer-events-none"></div>
                 </div>
 
                 {/* Contenu texte en dessous */}
-                <div className="p-8 md:p-12 flex flex-col justify-center">
-                  <div className="flex items-center gap-4 mb-6">
-                    <div className="w-10 h-10 bg-canard-100 rounded-lg flex items-center justify-center text-canard-700">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /><rect width="20" height="14" x="2" y="6" rx="2" /></svg>
-                    </div>
-                    <h3 className="text-2xl font-bold text-slate-900">{experience.internshipTitle}</h3>
-                  </div>
+                <div className="pt-8 flex flex-col justify-center">
+                  <h3 className="text-2xl font-bold text-slate-900 mb-2">{experience.internshipTitle}</h3>
 
                   <h4 className="text-xl font-bold text-canard-700 mb-6">
                     {experience.role}
                   </h4>
 
-                  <div className="space-y-4 text-slate-600 leading-relaxed text-[15px] sm:text-base">
+                  <div className="max-w-3xl space-y-4 text-slate-600 leading-relaxed text-[15px] sm:text-base">
                     {experience.paragraphs.map((paragraph, index) => (
                       <p key={index}>
                         <RichText text={paragraph} />
@@ -292,7 +256,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                     </div>
                   </div>
                 </div>
-              </div>
+              </article>
 
             </div>
           </div>
@@ -309,37 +273,22 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             </div>
 
             {/* Grille des compétences (C1 à C6) */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+            <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8 mb-16">
               {competencies.map((comp) => (
-                <div key={comp.id} className="group bg-white p-6 rounded-2xl shadow-md border border-slate-200 transition-all duration-300 hover:shadow-xl hover:border-slate-300 hover:-translate-y-1 relative overflow-hidden">
-                  <div className={`absolute top-0 right-0 w-24 h-24 ${comp.corner} opacity-10 rounded-bl-full transition-transform group-hover:scale-110`}></div>
-                  <div className="flex items-center gap-4 mb-4">
-                    <span className="text-2xl">{comp.icon}</span>
-                    <span className={`inline-flex items-center justify-center px-3 py-1 rounded-full text-sm font-bold text-white ${comp.badge}`}>
-                      {comp.id}
-                    </span>
-                  </div>
+                <li key={comp.id} className={`border-t-2 ${comp.line} pt-4`}>
+                  <span className={`inline-flex items-center justify-center px-3 py-1 rounded-full text-sm font-bold text-white mb-3 ${comp.badge}`}>
+                    {comp.id}
+                  </span>
                   <h3 className="text-lg font-semibold text-slate-900">{skills.competencies[comp.id]}</h3>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
 
             {/* Réflexion et Parcours */}
-            <div className="bg-white border border-slate-200 rounded-3xl p-8 md:p-12 shadow-md relative overflow-hidden">
-              {/* Effet d'arrière-plan */}
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-600 via-canard-500 to-accent-500"></div>
-
-              <div className="relative z-10 flex flex-col md:flex-row gap-8 items-center">
-                <div className="w-16 h-16 shrink-0 bg-canard-100 text-canard-700 rounded-2xl flex items-center justify-center">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg>
-                </div>
-
-                <div className="space-y-4 text-slate-600 text-[15px] sm:text-base leading-relaxed">
-                  {skills.reflection.map((paragraph, index) => (
-                    <p key={index}>{paragraph}</p>
-                  ))}
-                </div>
-              </div>
+            <div className="max-w-3xl mx-auto border-l-4 border-canard-700 pl-6 md:pl-8 space-y-4 text-slate-700 text-[15px] sm:text-base leading-relaxed">
+              {skills.reflection.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
             </div>
 
             {/* Compétences personnelles - Stack technique */}
@@ -369,7 +318,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                       </div>
                       <div className="flex flex-wrap gap-2">
                         {category.items.map((item) => (
-                          <span key={item} className={`px-3 py-1.5 border rounded-lg text-sm font-mono font-medium transition-colors cursor-default ${category.badgeClass}`}>
+                          <span key={item} className={`px-3 py-1.5 border rounded-lg text-sm font-mono font-medium ${category.badgeClass}`}>
                             {item}
                           </span>
                         ))}
@@ -503,22 +452,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
         <section id="contact" className="relative min-h-[calc(100vh-4rem)] flex flex-col items-center justify-center px-4 md:px-12 py-24 bg-slate-50 border-t border-slate-200 overflow-hidden">
 
-          {/* Décor : halos clairs bleu nuit / canard / orange + quadrillage */}
-          <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            {/* Orbes lumineuses pastel */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-canard-400/20 blur-[130px] rounded-full"></div>
-            <div className="absolute right-[-10%] top-[-15%] w-[500px] h-[500px] bg-brand-400/25 blur-[110px] rounded-full"></div>
-            <div className="absolute left-[-10%] bottom-[-15%] w-[500px] h-[500px] bg-accent-300/25 blur-[110px] rounded-full"></div>
-
-            {/* Grille subtile en perspective */}
-            <div className="absolute inset-0 bg-[linear-gradient(to_right,#a1a1aa30_1px,transparent_1px),linear-gradient(to_bottom,#a1a1aa30_1px,transparent_1px)] bg-[size:3rem_3rem] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_50%,transparent_100%)]"></div>
-
-            {/* Points décoratifs */}
-            <div className="absolute top-20 left-20 w-2 h-2 bg-canard-500/40 rounded-full animate-pulse"></div>
-            <div className="absolute top-40 right-32 w-1.5 h-1.5 bg-brand-500/40 rounded-full animate-pulse [animation-delay:0.5s]"></div>
-            <div className="absolute bottom-32 left-40 w-2 h-2 bg-accent-500/40 rounded-full animate-pulse [animation-delay:1s]"></div>
-            <div className="absolute bottom-20 right-20 w-1.5 h-1.5 bg-canard-500/40 rounded-full animate-pulse [animation-delay:1.5s]"></div>
-          </div>
+          {/* Décor : le même parcours de triathlon que l'accueil, en clair */}
+          <TriathlonLines
+            className="absolute bottom-0 left-0 w-full h-28 sm:h-36 lg:h-48 text-brand-300/40 pointer-events-none"
+            gateClassName="text-accent-500/40"
+          />
 
           <div className="relative z-10 max-w-3xl w-full text-center">
             <h2 className="text-4xl md:text-5xl font-bold mb-6 text-brand-800">{contact.title}</h2>
