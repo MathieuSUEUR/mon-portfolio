@@ -1,0 +1,144 @@
+import type { Dictionary } from "./fr";
+
+// Text wrapped in **double asterisks** is rendered in bold (see components/RichText.tsx).
+export const en: Dictionary = {
+  meta: {
+    title: "My Portfolio",
+    description: "Mathieu Sueur's portfolio",
+  },
+  nav: {
+    accueil: "Home",
+    apropos: "About",
+    parcours: "Education",
+    experience: "Experience",
+    competences: "Skills",
+    portfolio: "Portfolio",
+    contact: "Contact",
+  },
+  header: {
+    home: "Back to home page",
+    language: "Language",
+    menu: "Menu",
+    cv: "CV",
+    cvFile: "/cv.pdf",
+    cvView: "View",
+    cvViewTitle: "View my CV",
+    cvDownload: "Download",
+    cvDownloadTitle: "Download my CV",
+  },
+  hero: {
+    portraitAlt: "Portrait of Mathieu SUEUR",
+    subtitle: "Third-year Computer Science student (BUT) in Amiens, France",
+    intro:
+      "Currently specializing in back-end development, I want to strengthen my expertise as a developer first, then move on to tech project management or freelancing.",
+    quote: "\"Practice makes perfect.\"",
+  },
+  about: {
+    title: "About me",
+    whoTitle: "Who am I?",
+    whoParagraphs: [
+      "Calm-minded and eager to learn, I put commitment and a culture of work done well at the heart of how I work.",
+      "My background has given me a broad view of software development. I have built solid technical skills, from code optimization to designing efficient databases.",
+    ],
+    personalityTitle: "Personality",
+    strengthsTitle: "My strengths",
+    strengths:
+      "Proactive and quick to learn, I become productive in new environments very fast. While I work well on my own, I fit easily into collaborative teams to move projects forward.",
+    weaknessTitle: "What I'm working on",
+    weakness:
+      "When facing a complex bug, I tend to keep at it alone for too long before asking the team for help. To fix this, I now follow a \"timeboxing\" rule: if I'm stuck on a problem for more than an hour, I ask a colleague.",
+    sportTitle: "Passionate about sport",
+    sport:
+      "Sport is a real driving force in my daily balance. 17 years of club basketball have given me a strong team spirit and a sense of collective effort. Running, alongside it, builds my discipline and my drive to push my limits.",
+  },
+  education: {
+    title: "Education",
+    items: [
+      {
+        date: "2024 - Present",
+        title: "BUT in Computer Science (3-year Bachelor of Technology)",
+        place: "IUT d'Amiens (University Institute of Technology)",
+      },
+      {
+        date: "2023 - 2024",
+        title: "Bachelor's degree in Mathematics & Computer Science (1st year)",
+        place: "Amiens",
+      },
+      {
+        date: "July 2023",
+        title: "French Baccalauréat (high-school diploma), with honors",
+        place: "Majors: Mathematics & Computer Science",
+      },
+    ],
+  },
+  experience: {
+    title: "Experience",
+    imageAlt: "Preview of the ice-dev.com website built during the internship",
+    internshipTitle: "Internship",
+    role: "Web Development (Symfony)",
+    paragraphs: [
+      "During this internship, I dove deep into the **Symfony** ecosystem. My main assignment took me through every stage of a web project, from the initial setup to building complete interfaces.",
+      "I was in charge of designing and **building the database**, as well as carrying out the **complete, customized setup** of the project. To let the team manage the site on their own, I built a highly tailored administration interface with **Sonata Admin**.",
+      "Finally, I deepened my knowledge of **search engine optimization (SEO)**, working directly on improving the platform's overall visibility in search engines.",
+    ],
+    seeResult: "See the result",
+  },
+  skills: {
+    title: "Degree competencies (BUT)",
+    subtitle: "Core computer science skills built up progressively throughout the degree.",
+    competencies: {
+      C1: "Develop software applications",
+      C2: "Optimize software applications",
+      C3: "Administer computer systems",
+      C4: "Manage information and data",
+      C5: "Lead a project",
+      C6: "Work within an IT team",
+    },
+    reflection: [
+      "Development is a continuous learning process. When I started, writing optimized and readable (clean) code and finding my way through official documentation were real challenges; daily practice has turned them into second nature.",
+      "The more I deepen my technical skills, the more I realize how wide the range of possible careers is. Wanting to explore them, I chose Track A of the BUT (Application Development): a versatile path, ideal for building a well-rounded profile and keeping as many doors open as possible.",
+    ],
+    stackTitle: "My Tech Stack",
+    stackSubtitle: "The technologies I work with, honed through projects and hands-on experience.",
+  },
+  portfolio: {
+    title: "My Portfolio",
+    subtitle: "Here is a selection of my projects. Click a card to learn more.",
+    technologies: "Technologies used",
+    portfolioTitle: "My Portfolio",
+    portfolioImageAlt: "Portfolio preview",
+    seeProject: "View project",
+  },
+  contact: {
+    title: "Contact me",
+    subtitle:
+      "Have a project in mind, a question, or just want to talk? I'd be happy to hear from you!",
+    email: "Send me an email",
+  },
+  projectPage: {
+    back: "Back to projects",
+    gallery: "Screenshots",
+    galleryEmpty: "Screenshots coming soon.",
+    screenshot: "screenshot",
+    open: "Enlarge image",
+    close: "Close",
+    previous: "Previous image",
+    next: "Next image",
+    technologies: "Technologies used",
+    sourceCode: "View the code on GitHub",
+  },
+  projects: {
+    "sports-stats": {
+      title: "Sports Statistics",
+      summary: "[To do] One or two sentence summary of the project.",
+      sections: [
+        { heading: "Overview", paragraphs: ["[To do] Context and goal of the project."] },
+        { heading: "Features", paragraphs: ["[To do] What the application does."] },
+        {
+          heading: "What I learned",
+          paragraphs: ["[To do] Challenges faced and skills gained."],
+        },
+      ],
+    },
+  },
+};
