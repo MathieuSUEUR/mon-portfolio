@@ -3,8 +3,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #fafafa;
-  --foreground: #18181b;
+  --background: #f8fafc;
+  --foreground: #0f172a;
   color-scheme: light;
 }
 
@@ -12,6 +12,48 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-roboto);
+}
+
+/*
+ * Site palette: change these scales to recolor the whole site.
+ * brand  = night blue (trust, rigor: the back-end side)
+ * canard = duck blue, the second blue of the decor and some headings
+ * accent = basketball orange (energy, team spirit), used sparingly
+ */
+@theme {
+  --color-canard-50: #ecfbfc;
+  --color-canard-100: #cff4f7;
+  --color-canard-200: #a3e8ef;
+  --color-canard-300: #67d3e0;
+  --color-canard-400: #2bb6c7;
+  --color-canard-500: #0d9aad;
+  --color-canard-600: #048b9a;
+  --color-canard-700: #0a6a78;
+  --color-canard-800: #0f5662;
+  --color-canard-900: #124852;
+  --color-canard-950: #062e36;
+
+  --color-brand-50: #f1f5fa;
+  --color-brand-100: #e1eaf4;
+  --color-brand-200: #c3d3e8;
+  --color-brand-300: #9ab4d6;
+  --color-brand-400: #6b8fbf;
+  --color-brand-500: #4a72a8;
+  --color-brand-600: #345a8e;
+  --color-brand-700: #284873;
+  --color-brand-800: #1e3a5f;
+  --color-brand-900: #162b47;
+  --color-brand-950: #0d1b2e;
+
+  --color-accent-50: #fff7ed;
+  --color-accent-100: #ffedd5;
+  --color-accent-200: #fed7aa;
+  --color-accent-300: #fdba74;
+  --color-accent-400: #fb923c;
+  --color-accent-500: #f97316;
+  --color-accent-600: #ea580c;
+  --color-accent-700: #c2410c;
+  --color-accent-800: #9a3412;
 }
 
 body {
@@ -22,4 +64,9 @@ body {
 
 html {
   scroll-behavior: smooth;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-600);
+  outline-offset: 2px;
 }

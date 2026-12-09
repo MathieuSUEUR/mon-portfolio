@@ -4,7 +4,7 @@ export default function RichText({ text }: { text: string }) {
     <>
       {text.split(/\*\*(.+?)\*\*/g).map((part, index) =>
         index % 2 === 1 ? (
-          <strong key={index} className="text-zinc-900">
+          <strong key={index} className="text-slate-900">
             {part}
           </strong>
         ) : (
