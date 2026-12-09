@@ -47,7 +47,7 @@ export const fr = {
       "Face à un bug complexe, je peux avoir tendance à m'acharner longtemps seul avant de solliciter l'aide de l'équipe. Pour y remédier, j'essaie désormais d'appliquer la règle du \"timeboxing\" : si je bloque plus d'une heure sur un problème, je vais poser la question à un collègue.",
     sportTitle: "Passionné par le sport",
     sport:
-      "Le sport est un véritable moteur dans mon équilibre quotidien. Mes 17 années de basket en club m'ont inculqué le sens du collectif et un fort esprit d'équipe. En parallèle, ma pratique de la course à pied nourrit ma rigueur et ma capacité de dépassement de soi.",
+      "Le sport est un véritable moteur dans mon équilibre quotidien. Mes 17 années de basket en club m'ont inculqué le sens du collectif et un fort esprit d'équipe. En parallèle, ma pratique du triathlon nourrit ma discipline et ma capacité de dépassement de soi.",
   },
   education: {
     title: "Mon Parcours",

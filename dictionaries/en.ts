@@ -49,7 +49,7 @@ export const en: Dictionary = {
       "When facing a complex bug, I tend to keep at it alone for too long before asking the team for help. To fix this, I now follow a \"timeboxing\" rule: if I'm stuck on a problem for more than an hour, I ask a colleague.",
     sportTitle: "Passionate about sport",
     sport:
-      "Sport is a real driving force in my daily balance. 17 years of club basketball have given me a strong team spirit and a sense of collective effort. Running, alongside it, builds my discipline and my drive to push my limits.",
+      "Sport is a real driving force in my daily balance. 17 years of club basketball have given me a strong team spirit and a sense of collective effort. Alongside it, triathlon builds my discipline and my drive to push my limits.",
   },
   education: {
     title: "Education",
