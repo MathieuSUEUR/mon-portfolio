@@ -20,7 +20,7 @@ export const en: Dictionary = {
     language: "Language",
     menu: "Menu",
     cv: "CV",
-    cvFile: "/cv.pdf",
+    cvFile: "/cv-en.pdf",
     cvView: "View",
     cvViewTitle: "View my CV",
     cvDownload: "Download",
