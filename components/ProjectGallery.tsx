@@ -3,8 +3,12 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
+type GalleryImage = { src: string; caption?: string };
+
 type ProjectGalleryProps = {
-  images: string[];
+  images: GalleryImage[];
+  /** "phone": portrait mobile screenshots, shown as tall thumbnails with a caption. */
+  format: "phone" | "desktop";
   title: string;
   labels: { screenshot: string; open: string; close: string; previous: string; next: string };
 };
@@ -13,11 +17,12 @@ function wrap(index: number, delta: number, count: number) {
   return (index + delta + count) % count;
 }
 
-export default function ProjectGallery({ images, title, labels }: ProjectGalleryProps) {
+export default function ProjectGallery({ images, format, title, labels }: ProjectGalleryProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const isOpen = openIndex !== null;
   const count = images.length;
-  const altFor = (index: number) => `${title} — ${labels.screenshot} ${index + 1}`;
+  const isPhone = format === "phone";
+  const altFor = (index: number) => `${title} — ${images[index].caption ?? `${labels.screenshot} ${index + 1}`}`;
 
   function step(delta: number) {
     setOpenIndex((index) => (index === null ? index : wrap(index, delta, count)));
@@ -42,25 +47,35 @@ export default function ProjectGallery({ images, title, labels }: ProjectGallery
 
   return (
     <>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {images.map((src, index) => (
-          <button
-            key={src}
-            type="button"
-            onClick={() => setOpenIndex(index)}
-            aria-label={`${labels.open} : ${altFor(index)}`}
-            className="group relative aspect-video overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-md transition hover:shadow-xl hover:border-brand-300"
-          >
-            <Image
-              src={src}
-              alt={altFor(index)}
-              fill
-              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-          </button>
+      <ul className={isPhone ? "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-4 gap-y-6" : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"}>
+        {images.map(({ src, caption }, index) => (
+          <li key={src}>
+            <button
+              type="button"
+              onClick={() => setOpenIndex(index)}
+              aria-label={`${labels.open} : ${altFor(index)}`}
+              className="group block w-full text-left"
+            >
+              <span
+                className={`relative block overflow-hidden rounded-xl border border-slate-200 bg-slate-900 transition group-hover:border-brand-300 group-hover:shadow-lg ${
+                  isPhone ? "aspect-[9/16]" : "aspect-video"
+                }`}
+              >
+                <Image
+                  src={src}
+                  alt={altFor(index)}
+                  fill
+                  sizes={isPhone ? "(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
+                  className={`object-cover transition-transform duration-500 group-hover:scale-105 ${isPhone ? "object-top" : ""}`}
+                />
+              </span>
+              {caption && (
+                <span className="mt-2 block text-sm font-medium text-slate-600 group-hover:text-brand-700">{caption}</span>
+              )}
+            </button>
+          </li>
         ))}
-      </div>
+      </ul>
 
       {openIndex !== null && (
         <div
@@ -71,7 +86,7 @@ export default function ProjectGallery({ images, title, labels }: ProjectGallery
           className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/90 backdrop-blur-sm p-4 md:p-12"
         >
           <div className="relative h-full w-full max-w-6xl" onClick={(event) => event.stopPropagation()}>
-            <Image src={images[openIndex]} alt={altFor(openIndex)} fill sizes="100vw" className="object-contain" />
+            <Image src={images[openIndex].src} alt={altFor(openIndex)} fill sizes="100vw" className="object-contain" />
           </div>
 
           <button
@@ -109,6 +124,7 @@ export default function ProjectGallery({ images, title, labels }: ProjectGallery
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6" /></svg>
               </button>
               <span className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-slate-800/80 px-3 py-1 text-sm font-medium text-slate-200">
+                {images[openIndex].caption && `${images[openIndex].caption} · `}
                 {openIndex + 1} / {count}
               </span>
             </>

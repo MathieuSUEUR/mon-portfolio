@@ -130,13 +130,60 @@ export const en: Dictionary = {
   projects: {
     "sports-stats": {
       title: "Sports Statistics",
-      summary: "[To do] One or two sentence summary of the project.",
+      summary:
+        "Velocity, a mobile app that tracks endurance sports statistics, with a game layer: points, levels, challenges and rewards.",
+      imageCaptions: [
+        "Home",
+        "Daily challenges",
+        "Collective challenges",
+        "Choosing the sport",
+        "Profile and progress",
+        "Trophies",
+        "Friends leaderboard",
+        "Team",
+        "Activity feed",
+      ],
       sections: [
-        { heading: "Overview", paragraphs: ["[To do] Context and goal of the project."] },
-        { heading: "Features", paragraphs: ["[To do] What the application does."] },
         {
-          heading: "What I learned",
-          paragraphs: ["[To do] Challenges faced and skills gained."],
+          heading: "Overview",
+          paragraphs: [
+            "Velocity records workouts with GPS: running, cycling, trail running, mountain biking, walking, cross-country skiing… Every workout moves the player forward with points, levels, trophies, daily challenges and collective challenges at the scale of a region or the whole of France.",
+            "It is a student project built at the IUT of Amiens (France) from September to December 2026, by a team of five: **three developers** (including me), **a system administrator** and **a database specialist**.",
+          ],
+        },
+        {
+          heading: "Features",
+          paragraphs: [
+            "**GPS recording**: live map, tracking with the screen off on Android, offline saving then sync. Each workout shows the pace, the elevation gain and the split times per kilometre, with GPX and Strava export.",
+            "**Challenges**: daily challenges generated around the player's location (loop, reaching a landmark, free distance), and national and regional collective challenges that progress with every player's workouts.",
+            "**Social**: friends, suggestions, activity feed, leaderboard, private messaging, and teams with a weekly ranking and team duels.",
+            "**AI coach**: a summary and advice produced by an open-source language model hosted on our server (Ollama).",
+            "**Privacy**: private accounts, blocking and reporting. Friends see a workout's statistics, never its location.",
+          ],
+        },
+        {
+          heading: "My role",
+          paragraphs: [
+            "**Accounts and profile**: user accounts in the database, and the profile with weekly, monthly and yearly statistics, the photo and the workout history.",
+            "**Social features**: friends, search, suggestions, activity feed, leaderboard, account visibility, blocking, reporting and notifications.",
+            "**Recording**: sport selection, screen-off tracking, and progress points computed on active time.",
+            "**Also**: the AI coach, the route library, Strava and GPX export, pairing a watch through Health Connect, and turning the map marker with the phone's compass.",
+          ],
+        },
+        {
+          heading: "Tech stack",
+          paragraphs: [
+            "**Mobile app**: React, TypeScript, Ionic and Capacitor (Android), Mapbox GL for the map, IndexedDB for offline mode and Firebase for push notifications.",
+            "**API**: Fastify 5 in TypeScript, data validation with Zod, JWT and Auth0 authentication (Google sign-in), PostgreSQL with PostGIS for geographic queries, Redis, and RabbitMQ to count collective challenge progress without losing any update.",
+            "**Administration**: a dashboard in PHP 8.3.",
+          ],
+        },
+        {
+          heading: "Workflow and quality",
+          paragraphs: [
+            "We built it on **GitHub** following the practices of a professional team: **continuous integration** with GitHub Actions running the tests on every change, and **automatic deployment** to two virtual machines behind Nginx.",
+            "Testing covers several levels: about **1,400 unit tests** with Vitest, **integration tests**, and end-to-end user journeys with **Cypress**.",
+          ],
         },
       ],
     },

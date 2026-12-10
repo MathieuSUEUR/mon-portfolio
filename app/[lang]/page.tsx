@@ -395,9 +395,17 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                     href={`/${lang}/projects/${project.slug}`}
                     className="group flex flex-col bg-slate-50 rounded-3xl overflow-hidden shadow-md border border-slate-200 transition-all duration-300 hover:shadow-xl hover:border-canard-300 hover:-translate-y-2"
                   >
-                    {/* Aperçu : première capture, sinon une icône */}
+                    {/* Aperçu : trois captures pour une appli mobile, sinon la première capture, sinon une icône */}
                     <div className="w-full h-48 bg-slate-100 overflow-hidden relative flex items-center justify-center">
-                      {cover ? (
+                      {cover && project.screenshotFormat === "phone" ? (
+                        <div className="absolute inset-0 bg-brand-950 flex items-end justify-center gap-3 px-6 pt-6">
+                          {project.images.slice(0, 3).map((src) => (
+                            <div key={src} className="relative w-1/4 h-full overflow-hidden rounded-t-xl border border-b-0 border-white/15 transition-transform duration-500 group-hover:-translate-y-1">
+                              <Image src={src} alt="" fill sizes="120px" className="object-cover object-top" />
+                            </div>
+                          ))}
+                        </div>
+                      ) : cover ? (
                         <Image
                           src={cover}
                           alt={text.title}

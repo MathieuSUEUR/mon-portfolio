@@ -123,13 +123,60 @@ export const fr = {
   projects: {
     "sports-stats": {
       title: "Statistiques sportives",
-      summary: "[À compléter] Résumé du projet en une ou deux phrases.",
+      summary:
+        "Velocity, une application mobile qui suit les statistiques des sports d'endurance, avec un côté jeu : points, niveaux, défis et récompenses.",
+      imageCaptions: [
+        "Accueil",
+        "Défis du jour",
+        "Défis collectifs",
+        "Choix du sport",
+        "Profil et progression",
+        "Trophées",
+        "Classement entre amis",
+        "Équipe",
+        "Fil d'activités",
+      ],
       sections: [
-        { heading: "Présentation", paragraphs: ["[À compléter] Contexte et objectif du projet."] },
-        { heading: "Fonctionnalités", paragraphs: ["[À compléter] Ce que fait l'application."] },
         {
-          heading: "Ce que j'ai appris",
-          paragraphs: ["[À compléter] Difficultés rencontrées et compétences acquises."],
+          heading: "Présentation",
+          paragraphs: [
+            "Velocity enregistre les sorties sportives au GPS : course, vélo, trail, VTT, marche, ski de fond… Chaque sortie fait progresser le joueur avec des points, des niveaux, des trophées, des défis du jour et des défis collectifs à l'échelle d'une région ou de toute la France.",
+            "C'est un projet étudiant réalisé à l'IUT d'Amiens de septembre à décembre 2026, en équipe de cinq : **trois développeurs** (dont moi), **un administrateur système** et **un spécialiste base de données**.",
+          ],
+        },
+        {
+          heading: "Fonctionnalités",
+          paragraphs: [
+            "**Enregistrement GPS** : carte en direct, suivi écran éteint sur Android, sauvegarde hors ligne puis synchronisation. Chaque sortie affiche l'allure, le dénivelé et les temps au kilomètre, avec un export GPX et Strava.",
+            "**Défis** : des défis du jour générés autour de la position du joueur (boucle, découverte d'un lieu, distance libre), et des défis collectifs nationaux et régionaux qui avancent avec les sorties de tous les joueurs.",
+            "**Social** : amis, suggestions, fil d'activités, classement, messagerie privée, équipes avec un classement hebdomadaire et des duels entre équipes.",
+            "**Coach IA** : un bilan et des conseils produits par un modèle de langage open source hébergé sur notre serveur (Ollama).",
+            "**Confidentialité** : comptes privés, blocage et signalement. Les amis voient les statistiques d'une sortie, jamais sa position.",
+          ],
+        },
+        {
+          heading: "Mon rôle",
+          paragraphs: [
+            "**Comptes et profil** : les comptes utilisateurs en base, et le profil avec ses statistiques par semaine, mois et année, sa photo et l'historique des sorties.",
+            "**Partie sociale** : amis, recherche, suggestions, fil d'activités, classement, visibilité du compte, blocage, signalement et notifications.",
+            "**Enregistrement** : choix du sport, suivi écran éteint, et points de progression calculés sur le temps actif.",
+            "**Et aussi** : le coach IA, la bibliothèque de parcours, l'export Strava et GPX, la liaison d'une montre via Health Connect, et l'orientation du marqueur de la carte selon la boussole du téléphone.",
+          ],
+        },
+        {
+          heading: "Technique",
+          paragraphs: [
+            "**Application mobile** : React, TypeScript, Ionic et Capacitor (Android), Mapbox GL pour la carte, IndexedDB pour le mode hors ligne et Firebase pour les notifications push.",
+            "**API** : Fastify 5 en TypeScript, validation des données avec Zod, authentification JWT et Auth0 (connexion Google), PostgreSQL avec PostGIS pour les calculs géographiques, Redis, et RabbitMQ pour comptabiliser sans perte la progression des défis collectifs.",
+            "**Administration** : un tableau de bord en PHP 8.3.",
+          ],
+        },
+        {
+          heading: "Organisation et qualité",
+          paragraphs: [
+            "Le développement s'est fait sur **GitHub** en respectant les bonnes pratiques d'une équipe professionnelle : une **intégration continue** avec GitHub Actions qui lance les tests à chaque modification, et un **déploiement automatique** sur deux machines virtuelles derrière Nginx.",
+            "Les tests couvrent plusieurs niveaux : environ **1\u00a0400 tests unitaires** avec Vitest, des **tests d'intégration**, et les parcours utilisateur testés de bout en bout avec **Cypress**.",
+          ],
         },
       ],
     },
